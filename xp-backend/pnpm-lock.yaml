@@ -117,6 +117,9 @@ importers:
       tsup:
         specifier: 8.5.1
         version: 8.5.1(@swc/core@1.15.8)(supports-color@8.1.1)(typescript@5.3.3)
+      typescript:
+        specifier: 5.3.3
+        version: 5.3.3
       typescript-eslint:
         specifier: ^8.57.1
         version: 8.57.1(eslint@9.39.4(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.3.3)
