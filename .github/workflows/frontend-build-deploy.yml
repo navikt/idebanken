@@ -24,44 +24,44 @@ on:
 
 defaults:
   run:
-    working-directory: 'frontend'
+    working-directory: "frontend"
 
 jobs:
   build-and-push:
     name: Build and push Docker container
     runs-on: ubuntu-latest
     permissions:
-      contents: 'read'
-      id-token: 'write'
-      packages: 'read'
+      contents: "read"
+      id-token: "write"
+      packages: "read"
     outputs:
       image: ${{ steps.docker-build-push.outputs.image }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 24
           registry-url: https://npm.pkg.github.com
-          scope: '@navikt'
-          cache: 'npm'
-          cache-dependency-path: frontend/package-lock.json
+          scope: "@navikt"
+          cache: pnpm
+          cache-dependency-path: ${{ inputs.working-directory }}/pnpm-lock.yaml
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.READER_TOKEN }}
 
       - name: Build
-        run: npm run build
+        run: pnpm build
         env:
           ENONIC_API: https://idebanken-xp7${{ inputs.environment }}.enonic.cloud/headless/ # needed for SSG
 
       - name: Build and push Docker image
-        uses: nais/docker-build-push@v0
+        uses: nais/docker-build-push@588f76a6f45aeb1e75d5e8417ec6ef6d79b2b39f # v0
         id: docker-build-push
         with:
           team: idebanken
-          docker_context: 'frontend'
+          docker_context: "frontend"
           identity_provider: ${{ secrets.NAIS_WORKLOAD_IDENTITY_PROVIDER }}
           project_id: ${{ vars.NAIS_MANAGEMENT_PROJECT_ID }}
           tag: ${{ inputs.version || github.ref_name }}
@@ -71,8 +71,8 @@ jobs:
     name: Deploy frontend
     needs: [build-and-push]
     permissions:
-      id-token: 'write'
-      contents: 'read'
+      id-token: "write"
+      contents: "read"
     uses: ./.github/workflows/docker-deploy.yml
     with:
       app_directory: frontend
