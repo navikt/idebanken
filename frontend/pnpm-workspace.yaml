@@ -1,3 +1,6 @@
 allowBuilds:
     sharp: true
     unrs-resolver: true
+
+overrides:
+    shell-quote: ^1.11.0
