@@ -3,18 +3,7 @@ export type XP_PageBanner = {
   /**
    * Banner på denne siden
    */
-  banner:
-    | {
-        /**
-         * Selected
-         */
-        _selected: 'inherit';
-
-        /**
-         * Bruk arvet banner
-         */
-        inherit: Record<string, unknown>;
-      }
+  banner?:
     | {
         /**
          * Selected
@@ -40,16 +29,5 @@ export type XP_PageBanner = {
            */
           inheritToChildren: boolean;
         };
-      }
-    | {
-        /**
-         * Selected
-         */
-        _selected: 'disabled';
-
-        /**
-         * Stopp arvet banner
-         */
-        disabled: Record<string, unknown>;
       };
 };

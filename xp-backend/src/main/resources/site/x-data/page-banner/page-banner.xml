@@ -3,14 +3,13 @@
     <form>
         <option-set name="banner">
             <label>Banner på denne siden</label>
-            <occurrences minimum="1" maximum="1"/>
-            <options minimum="1" maximum="1">
-                <option name="inherit">
-                    <label>Bruk arvet banner</label>
-                    <default>true</default>
-                    <items/>
-                </option>
-
+            <help-text>
+        Siden kan vise et banner fra en overordnet side selv om
+        dette feltet er tomt. Se forhåndsvisningen for å kontrollere
+        hvilket banner som vises.
+                </help-text>
+            <occurrences minimum="0" maximum="1"/>
+            <options minimum="0" maximum="1">
                 <option name="custom">
                     <label>Eget banner</label>
                     <items>
@@ -29,10 +28,10 @@
                             <label>Varslingsnivå</label>
                             <occurrences minimum="1" maximum="1"/>
                             <config>
-                                <option value="announcement">Info</option>
-                                <option value="warning">Advarsel</option>
-                                <option value="error">Feil</option>
-                                <option value="success">Suksess</option>
+                                <option value="announcement">Info (blå)</option>
+                                <option value="warning">Advarsel (oransje)</option>
+                                <option value="error">Feil (rød)</option>
+                                <option value="success">Suksess (grønn)</option>
                             </config>
                             <default>announcement</default>
                         </input>
@@ -42,11 +41,6 @@
                             <default>unchecked</default>
                         </input>
                     </items>
-                </option>
-
-                <option name="disabled">
-                    <label>Stopp arvet banner</label>
-                    <items/>
                 </option>
             </options>
         </option-set>

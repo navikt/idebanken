@@ -11,7 +11,7 @@ import { processHtml } from '/lib/xp/portal'
 
 type PageBannerSettings = {
     banner?: {
-        _selected?: 'inherit' | 'custom' | 'disabled'
+        _selected?: 'custom'
         custom?: {
             text?: string
             status?: 'announcement' | 'warning' | 'error' | 'success'
@@ -36,10 +36,6 @@ function resolvePageBanner(content: Content): ResolvedPageBanner | null {
         const appData = current.x?.idebanken as Record<string, unknown> | undefined
         const settings = appData?.['page-banner'] as PageBannerSettings | undefined
         const banner = settings?.banner
-
-        if (banner?._selected === 'disabled') {
-            return null
-        }
 
         if (banner?._selected === 'custom') {
             const custom = banner.custom
