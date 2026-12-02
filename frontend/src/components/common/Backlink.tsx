@@ -27,10 +27,21 @@ export default function Backlink({ contentResult }: { contentResult: FetchConten
         meta?.type === 'idebanken:section-page' ||
         meta?.type === 'idebanken:singleton-aktuelt-page'
 
-    const linkContainer = shouldBleedPink ? (
+    const selectedColor: unknown = contentResult.page?.page?.config?.backlinkBackgroundColor
+
+    const configuredColor =
+        selectedColor === 'neutral' ||
+        selectedColor === 'ib-brand-gray' ||
+        selectedColor === 'ib-brand-pink'
+            ? selectedColor
+            : undefined
+
+    const backgroundColor = configuredColor ?? (shouldBleedPink ? 'ib-brand-pink' : undefined)
+
+    const linkContainer = backgroundColor ? (
         <BleedingBackgroundPageBlock
             width={'lg'}
-            bgColor={'ib-brand-pink'}
+            bgColor={backgroundColor}
             bleedClassName={'pt-[24px]'}>
             {linkElement}
         </BleedingBackgroundPageBlock>

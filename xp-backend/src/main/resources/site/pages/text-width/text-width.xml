@@ -2,7 +2,9 @@
 <page xmlns="urn:enonic:xp:model:1.0">
     <display-name>Tekst bredde</display-name>
     <description>Sidetype anbefalt for sider med løpende tekst</description>
-    <form/>
+    <form>
+        <mixin name="backlink-background-color"/>
+    </form>
     <regions>
         <!-- enonic is using a regex that fucks with dashes -->
         <region name="text_width"/>

@@ -1092,10 +1092,17 @@ export type Occurrences = {
 /** Page component data. */
 export type PageComponentData = {
   __typename?: 'PageComponentData';
+  config?: Maybe<PageComponentDataConfig>;
   configAsJson?: Maybe<Scalars['JSON']['output']>;
   customized?: Maybe<Scalars['Boolean']['output']>;
   descriptor?: Maybe<Scalars['String']['output']>;
   template?: Maybe<Content>;
+};
+
+/** Page component config. */
+export type PageComponentDataConfig = {
+  __typename?: 'PageComponentDataConfig';
+  idebanken?: Maybe<Page_Idebanken_ComponentDataApplicationConfig>;
 };
 
 /** PageInfo */
@@ -1104,6 +1111,32 @@ export type PageInfo = {
   endCursor: Scalars['String']['output'];
   hasNext: Scalars['Boolean']['output'];
   startCursor: Scalars['String']['output'];
+};
+
+/** Page component application config for application ['idebanken'] */
+export type Page_Idebanken_ComponentDataApplicationConfig = {
+  __typename?: 'Page_idebanken_ComponentDataApplicationConfig';
+  full_width?: Maybe<Page_Idebanken_Full_Width>;
+  main?: Maybe<Page_Idebanken_Main>;
+  text_width?: Maybe<Page_Idebanken_Text_Width>;
+};
+
+/** Page component application config for application ['idebanken'] and descriptor ['full-width'] */
+export type Page_Idebanken_Full_Width = {
+  __typename?: 'Page_idebanken_full_width';
+  backlinkBackgroundColor?: Maybe<Scalars['String']['output']>;
+};
+
+/** Page component application config for application ['idebanken'] and descriptor ['main'] */
+export type Page_Idebanken_Main = {
+  __typename?: 'Page_idebanken_main';
+  backlinkBackgroundColor?: Maybe<Scalars['String']['output']>;
+};
+
+/** Page component application config for application ['idebanken'] and descriptor ['text-width'] */
+export type Page_Idebanken_Text_Width = {
+  __typename?: 'Page_idebanken_text_width';
+  backlinkBackgroundColor?: Maybe<Scalars['String']['output']>;
 };
 
 /** Part component data. */
