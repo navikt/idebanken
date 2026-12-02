@@ -2685,15 +2685,11 @@ export type XData_Idebanken_Page_Banner_DataConfig_Banner = {
   __typename?: 'XData_idebanken_page_banner_DataConfig_Banner';
   _selected?: Maybe<XData_Idebanken_Page_Banner_DataConfig_Banner_OptionEnum>;
   custom?: Maybe<XData_Idebanken_Page_Banner_DataConfig_Custom>;
-  disabled?: Maybe<Scalars['String']['output']>;
-  inherit?: Maybe<Scalars['String']['output']>;
 };
 
 /** Banner på denne siden option enum. */
 export enum XData_Idebanken_Page_Banner_DataConfig_Banner_OptionEnum {
-  Custom = 'custom',
-  Disabled = 'disabled',
-  Inherit = 'inherit'
+  Custom = 'custom'
 }
 
 /** Eget banner */
