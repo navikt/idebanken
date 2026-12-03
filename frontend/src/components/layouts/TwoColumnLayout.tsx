@@ -64,6 +64,7 @@ const TwoColumnLayout = ({ common, meta, layout, path }: TwoColumnLayoutProps) =
             <HGrid
                 data-color={dataColor}
                 className={classNames(
+                    '[&_.image-bleed]:mx-0',
                     boxColor
                         ? 'bg-(--ax-bg-softA) rounded-ib p-(--ax-space-24) md:p-(--ax-space-80)'
                         : '',
