@@ -4,6 +4,8 @@ import { RENDER_MODE, type PartProps } from '@enonic/nextjs-adapter'
 import { toFilename } from '~/utils/documentFilename'
 import { ButtonView } from './Button'
 import { HeadingView } from './Heading'
+import Image from 'next/image'
+import { getUrl } from '@enonic/nextjs-adapter'
 
 type DownloadItem = {
     displayName: string
@@ -16,6 +18,10 @@ type DownloadsConfig = {
     title?: string
     ingress?: string
     selectedFiles?: DownloadItem[]
+    previews?: {
+        file?: { _path: string }
+        image?: { imageUrl?: string }
+    }[]
 }
 
 /**
@@ -83,6 +89,12 @@ export const Downloads = ({ part, meta }: PartProps) => {
                         const downloadUrl = isPublic
                             ? `/dokumenter/${toFilename(documentName)}`
                             : item.mediaUrl
+                        const preview = config.previews?.find(
+                            (entry) => entry.file?._path === item._path
+                        )
+                        const imageUrl = preview?.image?.imageUrl
+                        const previewUrl = imageUrl ? getUrl(imageUrl, meta) : undefined
+
                         return (
                             <HStack
                                 as="li"
@@ -94,13 +106,25 @@ export const Downloads = ({ part, meta }: PartProps) => {
                                 paddingBlock="space-16"
                                 className="md:flex-nowrap rounded-xl bg-dark-blue-100 border border-dark-blue-400">
                                 <HStack align="center" gap="space-16">
-                                    <HStack
-                                        aria-hidden="true"
-                                        justify="center"
-                                        align="center"
-                                        className="flex h-12 w-12 rounded-full bg-pink-200 text-brand-black shadow-sm">
-                                        {icon}
-                                    </HStack>
+                                    {previewUrl ? (
+                                        <Image
+                                            src={previewUrl}
+                                            alt=""
+                                            width={48}
+                                            height={64}
+                                            className="shrink-0 object-contain"
+                                            unoptimized={meta.renderMode !== RENDER_MODE.NEXT}
+                                        />
+                                    ) : (
+                                        <HStack
+                                            aria-hidden="true"
+                                            justify="center"
+                                            align="center"
+                                            className="flex h-12 w-12 rounded-full bg-pink-200 text-brand-black shadow-sm">
+                                            {icon}
+                                        </HStack>
+                                    )}
+
                                     <div className="flex-1 min-w-0">
                                         <BodyShort
                                             title={fileName}
