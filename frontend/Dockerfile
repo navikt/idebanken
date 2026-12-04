@@ -5,7 +5,7 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY ./next.config.ts .
-COPY package.json package-lock.json ./
+COPY package.json ./
 COPY ./public ./public
 COPY --chown=node:node ./.next/standalone ./
 COPY --chown=node:node ./.next/static ./.next/static

@@ -9,6 +9,7 @@ declare global {
     interface Window {
         umami?: {
             track(eventName: string, eventData: EventData): Promise<void>
+            track(callback: (properties: EventData) => EventData): Promise<void>
             track(properties?: EventData): Promise<void>
             identify: {
                 (eventData: EventData): Promise<void>
@@ -54,7 +55,12 @@ export async function umami(eventName: AnalyticsEvents, eventData: EventData = {
 
     const { analyticsConsent } = getConsentValues()
     if (analyticsConsent && typeof window !== 'undefined' && window.umami) {
-        void window.umami.track(eventName, eventData)
+        void window.umami.track((properties) => ({
+            ...properties,
+            url: window.location.href,
+            name: eventName,
+            data: eventData,
+        }))
     }
 }
 

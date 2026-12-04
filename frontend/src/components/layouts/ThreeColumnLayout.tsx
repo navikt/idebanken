@@ -88,6 +88,7 @@ const ThreeColumnLayout = ({ common, meta, layout, path }: ThreeColumnLayoutProp
             <HGrid
                 data-color={dataColor}
                 className={classNames(
+                    '[&_.image-bleed]:mx-0',
                     boxColor ? 'bg-(--ax-bg-softA) rounded-3xl p-6 md:py-8' : '',
                     dataColor === 'ib-brand-gray' ? 'border border-(--ax-border-subtleA)' : '',
                     separator

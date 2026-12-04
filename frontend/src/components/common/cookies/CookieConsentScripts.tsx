@@ -1,9 +1,10 @@
 'use client'
 
 import Script from 'next/script'
-import { useCallback, useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 import {
+    getConsentValues,
     setCookie,
     type ConsentCookie,
     type CookieConsentChangeEvent,
@@ -43,11 +44,15 @@ function sendConsentPing(consentObject: ConsentCookie) {
 }
 
 export function CookieConsentScripts({
-    analyticsConsent,
+    analyticsConsent: initialAnalyticsConsent,
     surveysConsent,
     nonce,
     isProduction,
 }: Props) {
+    const [analyticsConsent, setAnalyticsConsent] = useState(initialAnalyticsConsent)
+    const [trackerReady, setTrackerReady] = useState(false)
+    const lastTrackedUrl = useRef<string | null>(null)
+
     const pathname = usePathname()
     const searchParams = useSearchParams()
 
@@ -56,49 +61,7 @@ export function CookieConsentScripts({
         cookieConsent: surveysConsent,
     }
 
-    const loadUmamiScript = useCallback(
-        (consent: boolean) => {
-            const umamiScript = document.querySelector(
-                'script[src="https://cdn.nav.no/team-researchops/sporing/sporing.js"]'
-            )
-
-            if (consent && !umamiScript) {
-                const script = document.createElement('script')
-                script.src = 'https://cdn.nav.no/team-researchops/sporing/sporing.js'
-                script.defer = true
-                script.nonce = nonce
-                script.setAttribute('data-host-url', 'https://umami.nav.no')
-                script.setAttribute(
-                    'data-website-id',
-                    isProduction
-                        ? 'f882b9de-b91a-4940-8e3f-e076101eaf61'
-                        : 'aa9d6480-2365-4552-8e16-5c7b5c9f777d'
-                )
-                script.setAttribute('data-auto-track', 'false')
-
-                // Track initial page view once script loads
-                script.onload = () => {
-                    if (window.umami) void window.umami.track()
-                }
-
-                document.head.appendChild(script)
-            } else if (!consent) {
-                umamiScript?.remove()
-            }
-        },
-        [isProduction, nonce]
-    )
-
     useEffect(() => {
-        if (analyticsConsent && window.umami) {
-            // Track each page view with default properties (hostname, url, referrer, title, screen, language, etc.)
-            void window.umami.track()
-        }
-    }, [pathname, searchParams, analyticsConsent])
-
-    useEffect(() => {
-        loadUmamiScript(analyticsConsent)
-
         const handleConsent = (e: CookieConsentChangeEvent) => {
             const { analytics, surveys, videoAnalytics } = e.detail
 
@@ -107,17 +70,99 @@ export function CookieConsentScripts({
                 userActionTaken: true,
             })
 
+            setAnalyticsConsent(analytics)
             updateSkyraConsent(surveys)
-            loadUmamiScript(analytics)
 
             if (consentObject) {
                 sendConsentPing(consentObject)
             }
         }
+
         window.addEventListener('cookie-consent-changed', handleConsent as EventListener)
-        return () =>
+
+        return () => {
             window.removeEventListener('cookie-consent-changed', handleConsent as EventListener)
-    }, [analyticsConsent, loadUmamiScript])
+        }
+    }, [])
+
+    useEffect(() => {
+        if (!analyticsConsent) {
+            setTrackerReady(false)
+            return
+        }
+
+        if (window.umami) {
+            setTrackerReady(true)
+            return
+        }
+
+        const selector = 'script[src="https://cdn.nav.no/team-researchops/sporing/sporing.js"]'
+
+        const existingScript = document.querySelector<HTMLScriptElement>(selector)
+        const script = existingScript ?? document.createElement('script')
+
+        const handleLoad = () => {
+            if (getConsentValues().analyticsConsent) {
+                setTrackerReady(Boolean(window.umami))
+            }
+        }
+
+        script.addEventListener('load', handleLoad)
+
+        if (!existingScript) {
+            script.src = 'https://cdn.nav.no/team-researchops/sporing/sporing.js'
+            script.defer = true
+
+            if (nonce) {
+                script.nonce = nonce
+            }
+
+            script.setAttribute('data-host-url', 'https://umami.nav.no')
+            script.setAttribute(
+                'data-website-id',
+                isProduction
+                    ? 'f882b9de-b91a-4940-8e3f-e076101eaf61'
+                    : 'aa9d6480-2365-4552-8e16-5c7b5c9f777d'
+            )
+            script.setAttribute('data-auto-track', 'false')
+
+            document.head.appendChild(script)
+        }
+
+        return () => {
+            script.removeEventListener('load', handleLoad)
+
+            if (!existingScript) {
+                script.remove()
+            }
+        }
+    }, [analyticsConsent, isProduction, nonce])
+
+    useEffect(() => {
+        if (!analyticsConsent) {
+            lastTrackedUrl.current = null
+            return
+        }
+
+        if (!trackerReady || !window.umami || !getConsentValues().analyticsConsent) {
+            return
+        }
+
+        const url = window.location.href
+
+        if (lastTrackedUrl.current === url) {
+            return
+        }
+
+        const previousUrl = lastTrackedUrl.current
+        lastTrackedUrl.current = url
+
+        void window.umami.track((properties) => ({
+            ...properties,
+            url,
+            ...(previousUrl ? { referrer: previousUrl } : {}),
+        }))
+    }, [pathname, searchParams, analyticsConsent, trackerReady])
 
     // Global link click tracking (internal and external)
     useEffect(() => {

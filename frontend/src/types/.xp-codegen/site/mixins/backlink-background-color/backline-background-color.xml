@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mixin xmlns="urn:enonic:xp:model:1.0">
+    <form>
+        <input name="backlinkBackgroundColor" type="ComboBox">
+        <label>Bakgrunnsfarge bak tilbake-lenken</label>
+        <help-text>
+            La feltet stå tomt for å beholde dagens utseende.
+        </help-text>
+        <occurrences minimum="0" maximum="1"/>
+        <config>
+            <option value="neutral">Nøytral</option>
+            <option value="ib-brand-gray">Grå</option>
+            <option value="ib-brand-pink">Rosa</option>
+        </config>
+     </input>
+    </form>
+</mixin> 

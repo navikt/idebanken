@@ -113,20 +113,11 @@ export const ImageView = ({ part, meta }: PartData<ImageData & XP_Image>) => {
             )}
             style={{
                 padding: `${paddingFullY}px ${paddingFullX}px`,
-                width: width && !standard ? `min(${width}px, 90vw)` : 'auto',
+                width: width ? `${width}px` : 'auto',
+                maxWidth: '100%',
+                minWidth: 0,
+                boxSizing: 'border-box',
             }}>
-            {showBorder && width && height && (
-                <div
-                    className="absolute border border-(--ib-border-dark-blue-subtleA)"
-                    style={{
-                        width: `min(${width + borderDist * 2}px, 92vw)`,
-                        height: `min(${height + borderDist * 2}px, 82vh)`,
-                        top: paddingY,
-                        left: paddingX,
-                        borderRadius,
-                    }}
-                />
-            )}
             {standard ? (
                 <Image
                     unoptimized={meta.renderMode !== RENDER_MODE.NEXT}
@@ -140,11 +131,16 @@ export const ImageView = ({ part, meta }: PartData<ImageData & XP_Image>) => {
                 />
             ) : (
                 <div
-                    className={classNames('relative overflow-hidden')}
+                    className="relative overflow-hidden"
                     style={{
-                        width: width ? `min(${width}px, 90vw)` : 'auto',
-                        ...(height ? { height: `min(${height}px, 80vh)` } : {}),
+                        width: '100%',
+                        maxWidth: width,
+                        aspectRatio: width && height ? `${width} / ${height}` : undefined,
                         borderRadius,
+                        outline: showBorder
+                            ? '1px solid var(--ib-border-dark-blue-subtleA)'
+                            : undefined,
+                        outlineOffset: showBorder ? Math.max(borderDist - 1, 0) : undefined,
                     }}>
                     <Image
                         unoptimized={meta.renderMode !== RENDER_MODE.NEXT}
@@ -177,7 +173,7 @@ export const ImageView = ({ part, meta }: PartData<ImageData & XP_Image>) => {
     )
 
     // Bleed only for standard-size 'medium'/'large'
-    return bleed ? <div className={bleedClass}>{figure}</div> : figure
+    return bleed ? <div className={classNames(bleedClass, 'image-bleed')}>{figure}</div> : figure
 }
 
 function parseImageProps(config: ImageData & XP_Image, meta: MetaData): StyledImageProps {

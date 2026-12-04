@@ -2,7 +2,9 @@
 <page xmlns="urn:enonic:xp:model:1.0">
     <display-name>Standard</display-name>
     <description>Standard visning av innhold som begrenser bredden</description>
-    <form/>
+    <form>
+        <mixin name="backlink-background-color"/>
+    </form>
     <regions>
         <region name="main"/>
     </regions>
