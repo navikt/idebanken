@@ -6,6 +6,7 @@ import { ButtonView } from './Button'
 import { HeadingView } from './Heading'
 import Image from 'next/image'
 import { getUrl } from '@enonic/nextjs-adapter'
+import { DownloadPreview } from './DownloadPreview'
 
 type DownloadItem = {
     displayName: string
@@ -20,7 +21,10 @@ type DownloadsConfig = {
     selectedFiles?: DownloadItem[]
     previews?: {
         file?: { _path: string }
-        image?: { imageUrl?: string }
+        image?: {
+            imageUrl?: string
+            largeImageUrl?: string
+        }
     }[]
 }
 
@@ -94,6 +98,10 @@ export const Downloads = ({ part, meta }: PartProps) => {
                         )
                         const imageUrl = preview?.image?.imageUrl
                         const previewUrl = imageUrl ? getUrl(imageUrl, meta) : undefined
+                        const largeImageUrl = preview?.image?.largeImageUrl
+                        const largePreviewUrl = largeImageUrl
+                            ? getUrl(largeImageUrl, meta)
+                            : previewUrl
 
                         return (
                             <HStack
@@ -110,9 +118,9 @@ export const Downloads = ({ part, meta }: PartProps) => {
                                         <Image
                                             src={previewUrl}
                                             alt=""
-                                            width={48}
+                                            width={64}
                                             height={64}
-                                            className="shrink-0 object-contain"
+                                            className="h-16 w-16 shrink-0 object-contain"
                                             unoptimized={meta.renderMode !== RENDER_MODE.NEXT}
                                         />
                                     ) : (
@@ -136,7 +144,13 @@ export const Downloads = ({ part, meta }: PartProps) => {
                                         </BodyShort>
                                     </div>
                                 </HStack>
-                                <div className="flex w-full justify-center md:w-auto md:justify-end">
+                                <div className="flex w-full shrink-0 flex-nowrap items-center justify-center gap-3 md:w-auto md:justify-end">
+                                    {largePreviewUrl && (
+                                        <DownloadPreview
+                                            imageUrl={largePreviewUrl}
+                                            fileName={fileName}
+                                        />
+                                    )}
                                     <ButtonView
                                         className="md:justify-self-center"
                                         config={{
