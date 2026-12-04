@@ -36,32 +36,31 @@ export function CookieBanner({ meta, common }: { meta: MetaData; common?: Headle
         dispatchCookieConsentEvent({ analytics: true, surveys: true, videoAnalytics: true })
     }
     const buttonClassName =
-        'max-sm:w-full min-h-12 rounded-lg! whitespace-normal! ' +
-        'bg-white! text-(--ax-text-accent-subtle)! font-semibold! ' +
+        'max-sm:w-full min-w-24 min-h-12 rounded-full! whitespace-normal! ' +
+        'bg-(--ib-bg-dark-blue-strong)! text-(--ib-brand-white)! font-semibold! ' +
         'border-0! shadow-none! ' +
-        'hover:bg-(--ax-bg-accent-moderate-hover)! ' +
-        'hover:text-(--ax-text-accent)! ' +
-        'focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4'
+        'hover:bg-(--ib-bg-dark-blue-strong-hover)! ' +
+        'focus-visible:outline-2 focus-visible:outline-(--ib-text-dark-blue) ' +
+        'focus-visible:outline-offset-4'
 
     return (
         <Box
             as="section"
             aria-label="Informasjonskapsler"
             data-testid="cookie-banner"
-            background="accent-strong"
-            className="light relative z-10 w-full text-white">
+            className="relative z-10 w-full bg-(--ib-bg-pink-moderate) text-(--ib-text-dark-blue)">
             <div className="mx-auto max-w-[1440px] px-4 py-4 sm:px-8 md:py-6">
                 <RichTextView
                     data={{ processedHtml: common?.siteConfiguration?.cookieInfoText ?? '' }}
                     meta={meta}
                     customReplacer={htmlRichTextReplacer}
                     className={
-                        '*:mb-3 mb-4 [&_*]:text-white! ' +
+                        '*:mb-3 mb-0 [&>*:last-child]:mb-0 [&_*]:text-(--ib-text-dark-blue)! ' +
                         '[&_h1]:text-2xl! [&_h2]:text-2xl! [&_h3]:text-2xl! ' +
                         '[&_h1]:leading-snug! [&_h2]:leading-snug! [&_h3]:leading-snug! ' +
                         '[&_a]:underline [&_a]:hover:no-underline ' +
                         '[&_a]:focus-visible:outline-2 ' +
-                        '[&_a]:focus-visible:outline-white ' +
+                        '[&_a]:focus-visible:outline-(--ib-text-dark-blue) ' +
                         '[&_a]:focus-visible:outline-offset-4'
                     }
                 />
@@ -71,14 +70,14 @@ export function CookieBanner({ meta, common }: { meta: MetaData; common?: Headle
                     gap="space-12"
                     direction={{ xs: 'column', sm: 'row' }}
                     role="group"
-                    aria-label="Godta eller avvis informasjonskapsler">
+                    aria-label="Samtykke til informasjonskapsler">
                     <ButtonView
                         type="submit"
                         className={buttonClassName}
                         config={{ variant: 'secondary', size: 'medium' }}
                         onClick={handleAcceptAllClick}
                         meta={meta}>
-                        Godta alle informasjonskapsler
+                        Ja
                     </ButtonView>
                     <ButtonView
                         type="submit"
@@ -86,7 +85,7 @@ export function CookieBanner({ meta, common }: { meta: MetaData; common?: Headle
                         config={{ variant: 'secondary', size: 'medium' }}
                         onClick={handleNecessaryOnlyClick}
                         meta={meta}>
-                        Kun nødvendige
+                        Nei
                     </ButtonView>
                 </Stack>
             </div>
