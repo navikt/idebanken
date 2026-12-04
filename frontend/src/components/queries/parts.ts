@@ -196,6 +196,16 @@ export const downloadsQuery = `{
             }
         }
     }
+        previews {
+    file {
+        _path
+    }
+    image {
+        ... on media_Image {
+            imageUrl(type: absolute, scale: "height(160)")
+             }
+        }
+    }   
 }`
 
 export const themeCardListQuery = `{

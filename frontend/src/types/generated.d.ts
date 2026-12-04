@@ -1330,8 +1330,16 @@ export type Part_Idebanken_Crash_Course_Title = {
 export type Part_Idebanken_Downloads = {
   __typename?: 'Part_idebanken_downloads';
   ingress?: Maybe<Scalars['String']['output']>;
+  previews?: Maybe<Array<Maybe<Part_Idebanken_Downloads_Previews>>>;
   selectedFiles?: Maybe<Array<Maybe<Content>>>;
   title?: Maybe<Scalars['String']['output']>;
+};
+
+
+/** Part component application config for application ['idebanken'] and descriptor ['downloads'] */
+export type Part_Idebanken_DownloadsPreviewsArgs = {
+  first?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
@@ -1339,6 +1347,13 @@ export type Part_Idebanken_Downloads = {
 export type Part_Idebanken_DownloadsSelectedFilesArgs = {
   first?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/** Forhåndsvisningsbilder */
+export type Part_Idebanken_Downloads_Previews = {
+  __typename?: 'Part_idebanken_downloads_Previews';
+  file?: Maybe<Content>;
+  image?: Maybe<Content>;
 };
 
 /** Part component application config for application ['idebanken'] and descriptor ['expansion-card'] */
