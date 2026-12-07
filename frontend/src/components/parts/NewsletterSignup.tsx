@@ -29,7 +29,7 @@ export default function NewsletterSignup({ meta, part, path }: PartData<XP_Newsl
                     <TextField
                         name="email"
                         type="email"
-                        pattern={String.raw`[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+`}
+                        pattern={String.raw`[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)*\.[^\s@.]{2,}`}
                         inputMode={'email'}
                         className={'max-w-96 mt-(--ax-space-8)'}
                         label={'E-postadresse (Påkrevd)'}
