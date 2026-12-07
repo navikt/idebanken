@@ -16,5 +16,22 @@
                 <allowPath>${site}/ressurser/documents/*</allowPath>
             </config>
         </input>
+            <item-set name="previews">
+            <label>Forhåndsvisningsbilder</label>
+            <occurrences minimum="0" maximum="50"/>
+            <items>
+                <input name="file" type="ContentSelector">
+                    <label>Fil bildet gjelder</label>
+                    <occurrences minimum="1" maximum="1"/>
+                    <config>
+                        <allowPath>${site}/ressurser/documents/*</allowPath>
+                    </config>
+                </input>
+                <input name="image" type="ImageSelector">
+                    <label>Forhåndsvisningsbilde</label>
+                    <occurrences minimum="0" maximum="1"/>
+                </input>
+            </items>
+        </item-set>
     </form>
 </part>

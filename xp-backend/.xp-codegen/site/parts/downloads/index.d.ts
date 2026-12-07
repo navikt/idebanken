@@ -14,4 +14,19 @@ export type Downloads = {
    * Valgte filer
    */
   selectedFiles?: Array<string> | string;
+
+  /**
+   * Forhåndsvisningsbilder
+   */
+  previews?: Array<{
+    /**
+     * Fil bildet gjelder
+     */
+    file: string;
+
+    /**
+     * Forhåndsvisningsbilde
+     */
+    image?: string;
+  }>;
 };
