@@ -55,7 +55,7 @@ export function CookieBanner({ meta, common }: { meta: MetaData; common?: Headle
                     meta={meta}
                     customReplacer={htmlRichTextReplacer}
                     className={
-                        '*:mb-3 mb-0 [&>*:last-child]:mb-0 [&_*]:text-(--ib-text-dark-blue)! ' +
+                        '*:mb-3 mb-1 [&>*:last-child]:mb-0 [&_*]:text-(--ib-text-dark-blue)! ' +
                         '[&_h1]:text-2xl! [&_h2]:text-2xl! [&_h3]:text-2xl! ' +
                         '[&_h1]:leading-snug! [&_h2]:leading-snug! [&_h3]:leading-snug! ' +
                         '[&_a]:underline [&_a]:hover:no-underline ' +
