@@ -79,7 +79,7 @@ export const Downloads = ({ part, meta }: PartProps) => {
                     </VStack>
                 )}
 
-                <VStack as="ul" gap="space-28">
+                <VStack as="ul" gap="space-28" className="@container/downloads">
                     {files.map((item) => {
                         const ext =
                             getExt(item.mediaUrl) || getExt(item._path) || getExt(item.displayName)
@@ -112,8 +112,11 @@ export const Downloads = ({ part, meta }: PartProps) => {
                                 gap="space-6"
                                 paddingInline="space-12"
                                 paddingBlock="space-16"
-                                className="md:flex-nowrap rounded-xl bg-dark-blue-100 border border-dark-blue-400">
-                                <HStack align="center" gap="space-16">
+                                className="flex-col flex-nowrap @min-[32rem]/downloads:flex-row rounded-xl bg-dark-blue-100 border border-dark-blue-400">
+                                <HStack
+                                    align="center"
+                                    gap="space-16"
+                                    className="w-full min-w-0 flex-col flex-nowrap @min-[32rem]/downloads:flex-row @min-[32rem]/downloads:flex-1">
                                     {previewUrl ? (
                                         <Image
                                             src={previewUrl}
@@ -128,12 +131,12 @@ export const Downloads = ({ part, meta }: PartProps) => {
                                             aria-hidden="true"
                                             justify="center"
                                             align="center"
-                                            className="flex h-12 w-12 rounded-full bg-pink-200 text-brand-black shadow-sm">
+                                            className="flex h-12 w-12 shrink-0 rounded-full bg-pink-200 text-brand-black shadow-sm">
                                             {icon}
                                         </HStack>
                                     )}
 
-                                    <div className="flex-1 min-w-0">
+                                    <div className="w-full min-w-0 @min-[32rem]/downloads:flex-1">
                                         <BodyShort
                                             title={fileName}
                                             className="font-light wrap-break-word leading-normal">
@@ -144,7 +147,7 @@ export const Downloads = ({ part, meta }: PartProps) => {
                                         </BodyShort>
                                     </div>
                                 </HStack>
-                                <div className="flex w-full shrink-0 flex-nowrap items-center justify-center gap-3 md:w-auto md:justify-end">
+                                <div className="flex w-full max-w-full shrink-0 flex-wrap items-center justify-center gap-3 @min-[32rem]/downloads:w-auto @min-[32rem]/downloads:justify-end">
                                     {largePreviewUrl && (
                                         <DownloadPreview
                                             imageUrl={largePreviewUrl}
