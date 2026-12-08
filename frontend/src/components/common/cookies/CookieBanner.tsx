@@ -37,9 +37,7 @@ export function CookieBanner({ meta, common }: { meta: MetaData; common?: Headle
     }
     const buttonClassName =
         'max-sm:w-full min-w-24 min-h-12 rounded-full! whitespace-normal! ' +
-        'bg-(--ib-bg-dark-blue-strong)! text-(--ib-brand-white)! font-semibold! ' +
-        'border-0! shadow-none! ' +
-        'hover:bg-(--ib-bg-dark-blue-strong-hover)! ' +
+        'font-semibold! ' +
         'focus-visible:outline-2 focus-visible:outline-(--ib-text-dark-blue) ' +
         'focus-visible:outline-offset-4'
 
@@ -48,7 +46,7 @@ export function CookieBanner({ meta, common }: { meta: MetaData; common?: Headle
             as="section"
             aria-label="Informasjonskapsler"
             data-testid="cookie-banner"
-            className="relative z-10 w-full bg-(--ib-bg-pink-moderate) text-(--ib-text-dark-blue)">
+            className="relative z-10 w-full bg-(--ib-bg-cookie-banner) text-(--ib-text-dark-blue)">
             <div className="mx-auto max-w-[1440px] px-4 py-4 sm:px-8 md:py-6">
                 <RichTextView
                     data={{ processedHtml: common?.siteConfiguration?.cookieInfoText ?? '' }}
@@ -72,6 +70,7 @@ export function CookieBanner({ meta, common }: { meta: MetaData; common?: Headle
                     role="group"
                     aria-label="Samtykke til informasjonskapsler">
                     <ButtonView
+                        data-color="accent"
                         type="submit"
                         className={buttonClassName}
                         config={{ variant: 'secondary', size: 'medium' }}
@@ -80,6 +79,7 @@ export function CookieBanner({ meta, common }: { meta: MetaData; common?: Headle
                         Ja
                     </ButtonView>
                     <ButtonView
+                        data-color="accent"
                         type="submit"
                         className={buttonClassName}
                         config={{ variant: 'secondary', size: 'medium' }}
