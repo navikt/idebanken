@@ -18,6 +18,7 @@ type DownloadItem = {
 type DownloadsConfig = {
     title?: string
     ingress?: string
+    removeSidePadding?: boolean
     selectedFiles?: DownloadItem[]
     previews?: {
         file?: { _path: string }
@@ -63,7 +64,9 @@ export const Downloads = ({ part, meta }: PartProps) => {
 
     return (
         <>
-            <VStack gap="space-28" className="list-none m-0 md:px-6 rounded-[20px]">
+            <VStack
+                gap="space-28"
+                className={`list-none m-0 rounded-[20px] ${config.removeSidePadding ? '' : 'md:px-6'}`}>
                 {(config.title || config.ingress) && (
                     <VStack gap="space-16">
                         {config.title && (
