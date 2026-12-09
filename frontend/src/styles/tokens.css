@@ -537,10 +537,7 @@ skyra-survey,
 }
 
 :root,
-.light {
-    --ib-bg-cookie-banner: #e7e8ee;
-}
-
+.light,
 .dark {
     --ib-bg-cookie-banner: #1e1e5b;
 }

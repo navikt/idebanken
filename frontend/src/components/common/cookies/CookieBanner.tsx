@@ -36,9 +36,11 @@ export function CookieBanner({ meta, common }: { meta: MetaData; common?: Headle
         dispatchCookieConsentEvent({ analytics: true, surveys: true, videoAnalytics: true })
     }
     const buttonClassName =
-        'max-sm:w-full min-w-24 min-h-12 rounded-full! whitespace-normal! ' +
-        'font-semibold! ' +
-        'focus-visible:outline-2 focus-visible:outline-(--ib-text-dark-blue) ' +
+        'w-28! max-sm:w-full! min-h-14! rounded-full! whitespace-normal! ' +
+        'text-lg! font-semibold! text-white! ' +
+        '[--ax-border-default:#fff]! [--ax-border-strong:#fff]! ' +
+        'hover:bg-white/10! active:bg-white/20! ' +
+        'focus-visible:outline-2 focus-visible:outline-white ' +
         'focus-visible:outline-offset-4'
 
     return (
@@ -46,25 +48,26 @@ export function CookieBanner({ meta, common }: { meta: MetaData; common?: Headle
             as="section"
             aria-label="Informasjonskapsler"
             data-testid="cookie-banner"
-            className="relative z-10 w-full bg-(--ib-bg-cookie-banner) text-(--ib-text-dark-blue)">
+            className="relative z-10 w-full bg-(--ib-bg-cookie-banner) text-white">
             <div className="mx-auto max-w-[1440px] px-4 py-4 sm:px-8 md:py-6">
                 <RichTextView
                     data={{ processedHtml: common?.siteConfiguration?.cookieInfoText ?? '' }}
                     meta={meta}
                     customReplacer={htmlRichTextReplacer}
                     className={
-                        '*:mb-3 mb-1 [&>*:last-child]:mb-0 [&_*]:text-(--ib-text-dark-blue)! ' +
+                        '*:mb-3 mb-0 [&>*:last-child]:mb-0 [&_*]:text-white! ' +
                         '[&_h1]:text-2xl! [&_h2]:text-2xl! [&_h3]:text-2xl! ' +
                         '[&_h1]:leading-snug! [&_h2]:leading-snug! [&_h3]:leading-snug! ' +
                         '[&_a]:underline [&_a]:hover:no-underline ' +
                         '[&_a]:focus-visible:outline-2 ' +
-                        '[&_a]:focus-visible:outline-(--ib-text-dark-blue) ' +
+                        '[&_a]:focus-visible:outline-white ' +
                         '[&_a]:focus-visible:outline-offset-4'
                     }
                 />
 
                 <Stack
                     id="cookie-banner-buttons"
+                    className="pt-4"
                     gap="space-12"
                     direction={{ xs: 'column', sm: 'row' }}
                     role="group"
@@ -88,6 +91,10 @@ export function CookieBanner({ meta, common }: { meta: MetaData; common?: Headle
                         Nei
                     </ButtonView>
                 </Stack>
+                <p className="mt-4 mb-0">
+                    Vi lagrer alltid informasjon som er nødvendig for at idebanken.no skal fungere
+                    og være sikkert.
+                </p>
             </div>
         </Box>
     )
