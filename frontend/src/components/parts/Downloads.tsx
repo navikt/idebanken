@@ -11,15 +11,15 @@ import { DownloadPreview } from './DownloadPreview'
 type DownloadItem = {
     displayName: string
     _path: string
-    mediaUrl: string
-    attachments: { size: number }[]
+    mediaUrl?: string | null
+    attachments?: ({ size?: number | null } | null)[] | null
 }
 
 type DownloadsConfig = {
     title?: string
     ingress?: string
     removeSidePadding?: boolean
-    selectedFiles?: DownloadItem[]
+    selectedFiles?: (DownloadItem | null)[] | null
     previews?: {
         file?: { _path: string }
         image?: {
@@ -32,9 +32,8 @@ type DownloadsConfig = {
 /**
  * Derive a simple file extension for icon / aria labels.
  */
-function getExt(name: string): string | undefined {
-    const m = name.match(/\.([a-z0-9]+)$/i)
-    return m?.[1]?.toLowerCase()
+function getExt(name?: string | null): string | undefined {
+    return name?.match(/\.([a-z0-9]+)$/i)?.[1]?.toLowerCase()
 }
 
 /**
@@ -59,7 +58,7 @@ function toKb(bytes: number, decimals = 0): number {
 
 export const Downloads = ({ part, meta }: PartProps) => {
     const config: DownloadsConfig = part.config
-    const files = config?.selectedFiles as DownloadItem[] | undefined
+    const files = config?.selectedFiles
     if (!files?.length) return null
 
     return (
@@ -84,6 +83,9 @@ export const Downloads = ({ part, meta }: PartProps) => {
 
                 <VStack as="ul" gap="space-28" className="@container/downloads">
                     {files.map((item) => {
+                        if (!item?._path || !item.mediaUrl) return null
+
+                        const size = item.attachments?.[0]?.size
                         const ext =
                             getExt(item.mediaUrl) || getExt(item._path) || getExt(item.displayName)
                         const icon = pickIcon(ext)
@@ -145,9 +147,11 @@ export const Downloads = ({ part, meta }: PartProps) => {
                                             className="font-light wrap-break-word leading-normal">
                                             {fileName}
                                         </BodyShort>
-                                        <BodyShort className="font-light leading-normal">
-                                            {toKb(item.attachments[0]?.size)}kb
-                                        </BodyShort>
+                                        {size != null && (
+                                            <BodyShort className="font-light leading-normal">
+                                                {toKb(size)}kb
+                                            </BodyShort>
+                                        )}
                                     </div>
                                 </HStack>
                                 <div className="flex w-full max-w-full shrink-0 flex-wrap items-center justify-center gap-3 @min-[32rem]/downloads:w-auto @min-[32rem]/downloads:justify-end">

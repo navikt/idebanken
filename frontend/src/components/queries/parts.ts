@@ -195,7 +195,15 @@ export const downloadsQuery = `{
                 size
             }
         }
-    }
+        ... on media_Presentation {
+        mediaUrl(type: absolute)
+        attachments {
+            size
+            }
+        }
+
+     }
+      
         previews {
     file {
         _path
