@@ -1,13 +1,13 @@
 import { getContentApiUrl, getLocaleMapping } from '@enonic/nextjs-adapter'
 import { fetchGuillotine } from '@enonic/nextjs-adapter/server'
-import type { Media_Document, Query } from '~/types/generated'
+import type { Media_Document, Media_Presentation, Query } from '~/types/generated'
 import { toFilename } from '~/utils/documentFilename'
 
 const documentsQuery = `
 query($offset: Int!) {
     guillotine {
         query(
-            contentTypes: ["media:document"]
+            contentTypes: ["media:document", "media:presentation"]
             first: 100
             offset: $offset,
             sort: "_path ASC"
@@ -16,6 +16,9 @@ query($offset: Int!) {
             _path
             ... on media_Document {
                 mediaUrl(type: absolute)
+            }
+            ... on media_Presentation{
+            mediaUrl(type:absolute)
             }
         }
     }
@@ -36,7 +39,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ file
         // Offentlige dokumentadresser skal aldri hente fra draft.
         const apiUrl = getContentApiUrl(context).replace(/\/draft$/, '/master')
         const folder = `${mapping.site}/ressurser/documents/`
-        const matches: Media_Document[] = []
+        const matches: (Media_Document | Media_Presentation)[] = []
 
         for (let offset = 0; ; offset += 100) {
             const result = await fetchGuillotine(apiUrl, mapping, {
@@ -64,7 +67,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ file
                     document._path.startsWith(folder) &&
                     toFilename(document._name) === filename
                 ) {
-                    matches.push(document as Media_Document)
+                    matches.push(document as Media_Document | Media_Presentation)
                 }
             }
 
