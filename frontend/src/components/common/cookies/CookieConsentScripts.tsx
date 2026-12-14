@@ -20,7 +20,7 @@ interface Props {
     analyticsConsent: boolean
     surveysConsent: boolean
     nonce?: string
-    isProduction: boolean
+    umamiWebsiteId?: string
 }
 
 function sendConsentPing(consentObject: ConsentCookie) {
@@ -47,7 +47,7 @@ export function CookieConsentScripts({
     analyticsConsent: initialAnalyticsConsent,
     surveysConsent,
     nonce,
-    isProduction,
+    umamiWebsiteId,
 }: Props) {
     const [analyticsConsent, setAnalyticsConsent] = useState(initialAnalyticsConsent)
     const [trackerReady, setTrackerReady] = useState(false)
@@ -86,7 +86,7 @@ export function CookieConsentScripts({
     }, [])
 
     useEffect(() => {
-        if (!analyticsConsent) {
+        if (!analyticsConsent || !umamiWebsiteId) {
             setTrackerReady(false)
             return
         }
@@ -118,12 +118,7 @@ export function CookieConsentScripts({
             }
 
             script.setAttribute('data-host-url', 'https://umami.nav.no')
-            script.setAttribute(
-                'data-website-id',
-                isProduction
-                    ? 'f882b9de-b91a-4940-8e3f-e076101eaf61'
-                    : 'aa9d6480-2365-4552-8e16-5c7b5c9f777d'
-            )
+            script.setAttribute('data-website-id', umamiWebsiteId)
             script.setAttribute('data-auto-track', 'false')
 
             document.head.appendChild(script)
@@ -136,7 +131,7 @@ export function CookieConsentScripts({
                 script.remove()
             }
         }
-    }, [analyticsConsent, isProduction, nonce])
+    }, [analyticsConsent, umamiWebsiteId, nonce])
 
     useEffect(() => {
         if (!analyticsConsent) {

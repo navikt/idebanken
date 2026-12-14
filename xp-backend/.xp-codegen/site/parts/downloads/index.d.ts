@@ -29,4 +29,9 @@ export type Downloads = {
      */
     image?: string;
   }>;
+
+  /**
+   * Fjern sidepadding
+   */
+  removeSidePadding: boolean;
 };

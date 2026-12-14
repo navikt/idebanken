@@ -29,4 +29,9 @@ export type XP_Downloads = {
      */
     image?: string;
   }>;
+
+  /**
+   * Fjern sidepadding
+   */
+  removeSidePadding: boolean;
 };
