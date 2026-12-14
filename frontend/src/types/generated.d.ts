@@ -1331,6 +1331,7 @@ export type Part_Idebanken_Downloads = {
   __typename?: 'Part_idebanken_downloads';
   ingress?: Maybe<Scalars['String']['output']>;
   previews?: Maybe<Array<Maybe<Part_Idebanken_Downloads_Previews>>>;
+  removeSidePadding?: Maybe<Scalars['Boolean']['output']>;
   selectedFiles?: Maybe<Array<Maybe<Content>>>;
   title?: Maybe<Scalars['String']['output']>;
 };

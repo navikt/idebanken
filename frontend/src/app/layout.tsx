@@ -44,12 +44,12 @@ export default async function RootLayout({ children }: PropsWithChildren) {
                             analyticsConsent={analyticsConsent}
                             surveysConsent={surveysConsent}
                             nonce={nonce}
-                            isProduction={process.env.ENV === 'production'}
+                            umamiWebsiteId={process.env.UMAMI_WEBSITE_ID}
                         />
                     )}
                 </head>
                 {children}
-                {<NewsletterButton url="/nyhetsbrev"/>}
+                {<NewsletterButton url="/nyhetsbrev" />}
             </CookieBannerProvider>
         </GlobalUmamiAnalytics>
     )
