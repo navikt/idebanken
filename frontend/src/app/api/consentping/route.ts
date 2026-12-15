@@ -84,9 +84,11 @@ export async function POST(request: Request) {
         )
     }
 
-    const consentObject = isRecord(body) ? parseConsentObject(body.consentObject) : null
+    const isBannerPassed = isRecord(body) && body.event === 'banner_passed'
+    const consentObject =
+        !isBannerPassed && isRecord(body) ? parseConsentObject(body.consentObject) : null
 
-    if (!consentObject) {
+    if (!isBannerPassed && !consentObject) {
         return NextResponse.json(
             {
                 result: 'error',
@@ -107,14 +109,12 @@ export async function POST(request: Request) {
     const umamiEvent = {
         type: 'event',
         payload: {
-            name: 'cookiebanner',
+            name: isBannerPassed ? 'banner_passed' : 'cookiebanner',
             hostname: 'idebanken.no',
             url: '/',
             referrer: 'https://idebanken.no',
             website: umamiWebsiteId,
-            data: {
-                consentObject,
-            },
+            ...(consentObject ? { data: { consentObject } } : {}),
         },
     }
 
@@ -130,6 +130,7 @@ export async function POST(request: Request) {
             body: JSON.stringify(umamiEvent),
             signal: AbortSignal.timeout(3000),
         })
+        console.info('consentping: ReOps HTTP', umamiResponse.status)
 
         if (!umamiResponse.ok) {
             console.error(`consentping: ReOps returned HTTP ${umamiResponse.status}`)

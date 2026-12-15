@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo } from 'react'
+import React, { useMemo, useEffect, useRef } from 'react'
 import { Box, Stack } from '@navikt/ds-react'
 import { useCookieBanner } from '~/components/common/cookies/CookieBannerContext'
 import { ButtonView } from '~/components/parts/Button'
@@ -9,6 +9,25 @@ import { htmlRichTextReplacer } from '~/utils/richText/html-rich-text-replacer'
 import RichTextView from '@enonic/nextjs-adapter/views/RichTextView'
 import { HeadlessCms } from '~/types/generated'
 import { dispatchCookieConsentEvent } from '~/components/common/cookies/cookieUtils'
+
+const sendBannerPassedPing = async () => {
+    try {
+        const response = await fetch('/api/consentping', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'omit',
+            referrerPolicy: 'no-referrer',
+            keepalive: true,
+            body: JSON.stringify({ event: 'banner_passed' }),
+        })
+
+        if (!response.ok) {
+            console.error(`consentping: Request failed with HTTP ${response.status}`)
+        }
+    } catch {
+        console.error('consentping: Request failed')
+    }
+}
 
 export function CookieBanner({ meta, common }: { meta: MetaData; common?: HeadlessCms }) {
     const { closeCookieBanner, showCookieBanner, setShowCookieBanner } = useCookieBanner()
@@ -20,17 +39,54 @@ export function CookieBanner({ meta, common }: { meta: MetaData; common?: Headle
         return [/crawler|spider|bot/i].some((p) => p.test(ua))
     }, [])
 
-    if (!showCookieBanner || meta.renderMode !== RENDER_MODE.NEXT || isBot) {
-        return null
-    }
+    const bannerRef = useRef<HTMLElement>(null)
+    const choiceMade = useRef(false)
+    const isBannerVisible = showCookieBanner && meta.renderMode === RENDER_MODE.NEXT && !isBot
+
+    useEffect(() => {
+        const banner = bannerRef.current
+        if (!isBannerVisible || !banner) return
+
+        choiceMade.current = false
+
+        const isInViewport = (rect: DOMRect) => rect.bottom > 0 && rect.top < window.innerHeight
+
+        let wasVisible = isInViewport(banner.getBoundingClientRect())
+        let previousScrollY = window.scrollY
+
+        const handleScroll = () => {
+            if (choiceMade.current || !banner.isConnected) return
+
+            const scrollY = window.scrollY
+            const rect = banner.getBoundingClientRect()
+            const scrolledDown = scrollY > previousScrollY
+            previousScrollY = scrollY
+
+            if (wasVisible && scrolledDown && rect.bottom <= 0) {
+                window.removeEventListener('scroll', handleScroll)
+                void sendBannerPassedPing()
+                return
+            }
+
+            if (isInViewport(rect)) {
+                wasVisible = true
+            }
+        }
+
+        window.addEventListener('scroll', handleScroll, { passive: true })
+        return () => window.removeEventListener('scroll', handleScroll)
+    }, [isBannerVisible])
+    if (!isBannerVisible) return null
 
     const handleNecessaryOnlyClick = () => {
+        choiceMade.current = true
         closeCookieBanner()
         setShowCookieBanner(false)
         dispatchCookieConsentEvent({ analytics: false, surveys: false, videoAnalytics: false })
     }
 
     const handleAcceptAllClick = () => {
+        choiceMade.current = true
         closeCookieBanner()
         setShowCookieBanner(false)
         dispatchCookieConsentEvent({ analytics: true, surveys: true, videoAnalytics: true })
@@ -46,6 +102,7 @@ export function CookieBanner({ meta, common }: { meta: MetaData; common?: Headle
     return (
         <Box
             as="section"
+            ref={bannerRef}
             aria-label="Informasjonskapsler"
             data-testid="cookie-banner"
             className="relative z-10 w-full bg-(--ib-bg-cookie-banner) text-white">
