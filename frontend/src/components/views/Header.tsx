@@ -85,12 +85,20 @@ export const Header = ({ title, common, meta }: HeaderProps) => {
             debounce((term: string) => {
                 setLoading(true)
                 setSearchError(undefined)
-                search(`${SOK_SEARCH_PARAM}=${term}`)
+                const normalizedTerm = term.trim().toLowerCase()
+                const matchingTags = (common?.typeTags ?? []).filter(
+                    (tag) => tag.name.trim().toLowerCase() === normalizedTerm
+                )
+                const params = new URLSearchParams({ [SOK_SEARCH_PARAM]: term })
+                if (matchingTags.length === 1) {
+                    params.set('preferredTypeTagId', matchingTags[0].id)
+                }
+                search(params.toString())
                     .then(setSearchResult)
                     .catch(() => setSearchError('Noe gikk galt. Prøv igjen senere.'))
                     .finally(() => setLoading(false))
             }, 500),
-        []
+        [common?.typeTags]
     )
 
     const handleFormChange: React.FormEventHandler<HTMLFormElement> = (e) => {

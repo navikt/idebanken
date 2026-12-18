@@ -24,8 +24,13 @@ import org.opensearch.index.query.MatchAllQueryBuilder
 import org.opensearch.index.query.QueryBuilder
 import org.opensearch.index.query.TermQueryBuilder
 import org.opensearch.index.query.functionscore.FunctionScoreQueryBuilder
+import org.opensearch.script.Script
+import org.opensearch.script.ScriptType
 import org.opensearch.search.aggregations.AggregationBuilders
 import org.opensearch.search.aggregations.bucket.filter.FilterAggregationBuilder
+import org.opensearch.search.sort.ScriptSortBuilder
+import org.opensearch.search.sort.SortBuilders
+import org.opensearch.search.sort.SortOrder
 import org.springframework.data.domain.Sort
 
 object SearchQueryFactory {
@@ -36,16 +41,43 @@ object SearchQueryFactory {
         includeAggregations: Boolean = false,
     ): NativeSearchQueryBuilder {
         val baseQuery = baseQuery(params.ord)
+        val preferredTagId =
+            params.preferredTypeTagId?.takeIf {
+                params.s == 0 && params.uf.isEmpty() && params.ord.isNotBlank()
+            }
+        val query =
+            preferredTagId?.let { tagId ->
+                BoolQueryBuilder()
+                    .should(baseQuery)
+                    .should(TermQueryBuilder(FieldNames.TYPE_TAGS, tagId))
+                    .minimumShouldMatch(1)
+            } ?: baseQuery
         return NativeSearchQueryBuilder()
-            .withQuery(baseQuery.withFiltersAndWeights(params))
+            .withQuery(query.withFiltersAndWeights(params))
             .withFilter(postAggregationFilters(params.f, params.uf))
             .withHighlightBuilder(highlightBuilder(baseQuery, params.ord.isInQuotes()))
             .withTrackTotalHits(true)
             .apply {
                 if (includeAggregations) withAggregations(aggregations())
+                if (preferredTagId != null) {
+                    withSort(preferredTypeTagFirst(preferredTagId))
+                    withSort(SortBuilders.scoreSort())
+                }
                 if (params.s == 1) withSort(Sort.by(Sort.Direction.DESC, SORT_BY_DATE))
             }
     }
+
+    private fun preferredTypeTagFirst(tagId: String) =
+        SortBuilders
+            .scriptSort(
+                Script(
+                    ScriptType.INLINE,
+                    "painless",
+                    "doc['${FieldNames.TYPE_TAGS}'].contains(params.tagId) ? 1 : 0",
+                    mapOf("tagId" to tagId),
+                ),
+                ScriptSortBuilder.ScriptSortType.NUMBER,
+            ).order(SortOrder.DESC)
 
     private fun baseQuery(term: String): QueryBuilder =
         resolveTerm(term).let { (resolvedTerm, skjemanummer) ->
