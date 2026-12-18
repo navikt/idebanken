@@ -10,4 +10,5 @@ data class Params(
     val uf: List<String> = emptyList(), // Under-facet keys
     val s: Int = 0, // Sort
     val preferredLanguage: String = NORWEGIAN_BOKMAAL,
+    val preferredTypeTagId: String? = null,
 )

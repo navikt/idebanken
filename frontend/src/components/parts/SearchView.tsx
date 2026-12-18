@@ -36,6 +36,15 @@ export default function SearchView({
     const sort = searchParams.get(SOK_SORT_PARAM) ?? '0'
     const selectedTypeTags = searchParams.getAll(SOK_UNDER_FACET_PARAM)
 
+    const normalizedTerm = searchString?.trim().toLowerCase()
+    const matchingTags =
+        normalizedTerm && sort === '0' && selectedTypeTags.length === 0
+            ? (common?.typeTags ?? []).filter(
+                  (tag) => tag.name.trim().toLowerCase() === normalizedTerm
+              )
+            : []
+    const preferredTypeTagId = matchingTags.length === 1 ? matchingTags[0].id : undefined
+
     const getModifiedSearchParams = useCallback(
         (page: number = 0) => {
             const searchParamsWithIdTags = new URLSearchParams(searchParams.toString())
@@ -46,11 +55,15 @@ export default function SearchView({
                     searchParamsWithIdTags.append(SOK_UNDER_FACET_PARAM, typeTagsMap[name].id)
                 }
             })
+            searchParamsWithIdTags.delete('preferredTypeTagId')
+            if (preferredTypeTagId) {
+                searchParamsWithIdTags.set('preferredTypeTagId', preferredTypeTagId)
+            }
             searchParamsWithIdTags.set(SOK_PAGE_PARAM, page.toString())
             setPage(page)
             return searchParamsWithIdTags as ReadonlyURLSearchParams
         },
-        [searchParams, typeTagsMap, selectedTypeTags]
+        [searchParams, typeTagsMap, selectedTypeTags, preferredTypeTagId]
     )
 
     useEffect(() => {
