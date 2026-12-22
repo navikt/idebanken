@@ -2,6 +2,7 @@
 export type XP_Accordion = import('./accordion').XP_Accordion;
 export type XP_ArticleCardList = import('./article-card-list').XP_ArticleCardList;
 export type XP_Button = import('./button').XP_Button;
+export type XP_CalendarPlanner = import('./calendar-planner').XP_CalendarPlanner;
 export type XP_CookieConsentOpen = import('./cookie-consent-open').XP_CookieConsentOpen;
 export type XP_CookieConsentToggle = import('./cookie-consent-toggle').XP_CookieConsentToggle;
 export type XP_CrashCourseIntroButtons = import('./crash-course-intro-buttons').XP_CrashCourseIntroButtons;
@@ -31,6 +32,7 @@ declare global {
     'idebanken:accordion': XP_Accordion;
     'idebanken:article-card-list': XP_ArticleCardList;
     'idebanken:button': XP_Button;
+    'idebanken:calendar-planner': XP_CalendarPlanner;
     'idebanken:cookie-consent-open': XP_CookieConsentOpen;
     'idebanken:cookie-consent-toggle': XP_CookieConsentToggle;
     'idebanken:crash-course-intro-buttons': XP_CrashCourseIntroButtons;

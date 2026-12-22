@@ -2,6 +2,7 @@
 export type Accordion = import('./accordion').Accordion;
 export type ArticleCardList = import('./article-card-list').ArticleCardList;
 export type Button = import('./button').Button;
+export type CalendarPlanner = import('./calendar-planner').CalendarPlanner;
 export type CookieConsentOpen = import('./cookie-consent-open').CookieConsentOpen;
 export type CookieConsentToggle = import('./cookie-consent-toggle').CookieConsentToggle;
 export type CrashCourseIntroButtons = import('./crash-course-intro-buttons').CrashCourseIntroButtons;
@@ -31,6 +32,7 @@ declare global {
     'idebanken:accordion': Accordion;
     'idebanken:article-card-list': ArticleCardList;
     'idebanken:button': Button;
+    'idebanken:calendar-planner': CalendarPlanner;
     'idebanken:cookie-consent-open': CookieConsentOpen;
     'idebanken:cookie-consent-toggle': CookieConsentToggle;
     'idebanken:crash-course-intro-buttons': CrashCourseIntroButtons;

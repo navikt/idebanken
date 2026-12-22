@@ -1,0 +1,28 @@
+.dateField {
+    display: grid;
+    gap: var(--ax-space-8);
+    font-weight: var(--ax-font-weight-bold);
+}
+
+.dateInput {
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    padding: var(--ax-space-8);
+    border: 1px solid var(--ax-border-neutral);
+    border-radius: var(--ax-radius-8);
+    background: var(--ax-bg-input);
+    color: var(--ax-text-neutral);
+    font: inherit;
+    font-weight: normal;
+}
+
+.dateInput:hover,
+.dateInput:focus-visible {
+    border-color: var(--ax-border-strong);
+}
+
+.dateInput:focus-visible {
+    outline: 3px solid var(--ax-border-focus);
+    outline-offset: 3px;
+}
