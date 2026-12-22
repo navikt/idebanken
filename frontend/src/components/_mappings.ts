@@ -57,6 +57,7 @@ import { CrashCoursePlan } from '~/components/parts/crash-course/CrashCoursePlan
 import { CrashCourseTitle } from '~/components/parts/crash-course/CrashCourseTitle'
 import CrashCourseIntroButtons from '~/components/parts/crash-course/CrashCourseIntroButtons'
 import { QbrickVideoReel } from '~/components/common/qbrick-video/QbrickVideoReel'
+import CalendarPlanner from '~/components/parts/CalendarPlanner'
 
 /**
  * DO NOT IMPORT richTextQuery IN OTHER LOCATIONS THAN THIS FILE
@@ -125,6 +126,11 @@ ComponentRegistry.addMacro(`${APP_NAME}:quote`, {
 })
 
 // Part mappings
+
+ComponentRegistry.addPart(`${APP_NAME}:calendar-planner`, {
+    view: CalendarPlanner,
+})
+
 ComponentRegistry.addPart(`${APP_NAME}:newsletter-signup`, {
     view: NewsletterSignup,
     configQuery: newsletterQuery,
